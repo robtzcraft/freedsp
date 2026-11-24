@@ -1,0 +1,22 @@
+
+# C23
+If:
+    PathMatch: .*\.c$
+CompileFlags:
+    Add: [
+        -std=c23,
+        -I/usr/include/spa-0.2,
+        -I/usr/include/pipewire-0.3
+    ]
+
+---
+
+# C++23
+If:
+    PathMatch: .*\.(cpp|cc|cxx|hpp|hh|hxx)$
+CompileFlags:
+    CompilationDatabase: build
+    Add: [
+        -std=c++23,
+        -I/usr/include/qt6
+    ]

@@ -1,0 +1,6 @@
+
+# Build files
+scripts/*
+bin/*
+build/*
+
