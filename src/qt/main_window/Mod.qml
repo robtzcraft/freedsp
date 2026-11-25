@@ -10,22 +10,34 @@ Window {
     id: root
     title: "FreeDSP"
 
-    width: 1050
-    height: 720
+    readonly property int fixedWidth: 1020
+    readonly property int fixedHeight: 720
+    width: fixedWidth
+    height: fixedHeight
     visible: true
+    color: '#2E3440'
+    minimumWidth: fixedWidth
+    maximumWidth: fixedWidth
+    minimumHeight: fixedHeight
+    maximumHeight: fixedHeight
 
-    color: 'white'
-
-    Pedal {
-        id: pedal
-        anchors.centerIn: parent
-        width: 250
-        height: 430
-        Knob {
-            anchors.centerIn: pedal
-            width: 120
-            height: 120
-            value: 50
+    ColumnLayout {
+        id: masterLayout
+        anchors.fill: parent
+        Header {
+            id: header
+            width: fixedWidth
+            rootRef: root
+        }
+        Rectangle {
+            id: body
+            color: 'red'
+            Layout.fillHeight: true
+            Layout.fillWidth: true
+            Text {
+                text: 'Content'
+                anchors.centerIn: parent
+            }
         }
     }
 }
