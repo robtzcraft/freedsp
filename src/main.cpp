@@ -1,4 +1,8 @@
 
+/*
+ *  FreeDSP
+ * */
+
 #include "./qt/QtEngine.h"
 
 int main( int argc, char *argv[ ] ) {

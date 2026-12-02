@@ -1,23 +1,26 @@
 
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Layouts
 
-Rectangle {
+Item {
+
     id: root
-    implicitWidth: 0
-    implicitHeight: 36
-    visible: true
-    color: 'transparent'
+    implicitHeight: 60
 
-    required property Window rootRef
-
+    required property ApplicationWindow rootRef
+    
     RowLayout {
-        anchors.fill: root
+        id: body
+        anchors.fill: parent
+    
         Text {
+            Layout.alignment: Qt.AlignHCenter | Qt.AlignVCenter
             text: 'FreeDSP'
-            font.pointSize: 14
-            color: 'white'
-            Layout.alignment: Qt.AlignVCenter       // Bug: text must be on the center of header
+            font.pointSize: 10
+            font.weight: 700
+            lineHeight: 0
+            color: 'black'
         }
         MouseArea {
             Layout.fillHeight: true
@@ -26,5 +29,10 @@ Rectangle {
                 rootRef.startSystemMove( )
             }
         }
+        Button {
+            text: 'Open settings'
+            onClicked: settings_loader.active = true
+        }
     }
 }
+

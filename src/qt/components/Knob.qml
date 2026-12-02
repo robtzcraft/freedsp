@@ -4,68 +4,146 @@ import QtQuick
 Item {
     id: root
 
+    // Value configuration
     property real value: 50
     property real minimumValue: 0
     property real maximumValue: 100
 
-    // Visual properties
-    property color knobColor: "#d8dee9"
-    property color trackColor: "#454b58"
+    // Dial configuration
+    property int tickCount: 13
+    property real startAngle: 135
+    property real sweepAngle: 270
 
-    property real normalizedValue:
+    // Colors
+    property color tickColor: "#55575a"
+    property color knobColor: "#242424"
+    property color borderColor: "#414141"
+    property color indicatorColor: "#777777"
+
+    // Dimensions
+    implicitWidth: 240
+    implicitHeight: 240
+
+    readonly property real centerX: width / 2
+    readonly property real centerY: height / 2
+
+    readonly property real knobRadius: width * 0.32
+    readonly property real tickRadius: width * 0.44
+    readonly property real indicatorRadius: knobRadius * 0.66
+
+    readonly property real normalizedValue:
         (value - minimumValue) / (maximumValue - minimumValue)
 
-    implicitWidth: 120
-    implicitHeight: 120
+    readonly property real currentAngle:
+        startAngle + normalizedValue * sweepAngle
 
-    Rectangle {
-        id: track
+    // Scale marks
+    Repeater {
+        model: root.tickCount
 
-        anchors.fill: parent
-        radius: width / 2
-        color: root.trackColor
+        delegate: Item {
+            anchors.fill: parent
 
-        Rectangle {
-            id: indicator
-            width: parent.width * root.normalizedValue
-            height: parent.height
-            radius: parent.radius
-            color: root.knobColor
-        }
-        Text {
-            text: value
-            anchors.centerIn: parent
+            rotation: root.startAngle +
+                index * root.sweepAngle / (root.tickCount - 1)
+
+            Rectangle {
+                width: 4
+                height: 11
+
+                radius: 2
+
+                x: root.centerX - width / 2
+                y: root.centerY - root.tickRadius - height / 2
+
+                color: root.tickColor
+            }
         }
     }
 
-    // Interaction
+    // Main knob
+    Rectangle {
+        id: knob
+
+        width: root.knobRadius * 2
+        height: width
+
+        anchors.centerIn: parent
+
+        radius: width / 2
+
+        color: root.knobColor
+
+        border.width: 2
+        border.color: root.borderColor
+
+        // Inner surface
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: 5
+
+            radius: width / 2
+
+            color: "transparent"
+            border.width: 1
+            border.color: "#292929"
+        }
+    }
+
+    // Position indicator
+    Rectangle {
+        id: indicator
+
+        width: 13
+        height: 13
+
+        radius: width / 2
+
+        color: root.indicatorColor
+
+        x: root.centerX +
+            Math.cos(root.currentAngle * Math.PI / 180) *
+            root.indicatorRadius - width / 2
+
+        y: root.centerY +
+            Math.sin(root.currentAngle * Math.PI / 180) *
+            root.indicatorRadius - height / 2
+    }
+
+    // Mouse interaction
     MouseArea {
         anchors.fill: parent
 
-        onPositionChanged: function(mouse) {
-            if (pressed) {
-                let percentage = Math.max(
-                    0,
-                    Math.min(1, mouse.x / width)
-                )
-
-                root.value = root.minimumValue +
-                    percentage * (root.maximumValue - root.minimumValue)
-            }
+        onPressed: function(mouse) {
+            updateKnob(mouse.x, mouse.y)
         }
 
-        onPressed: function(mouse) {
-            let percentage = Math.max(
+        onPositionChanged: function(mouse) {
+            if (pressed)
+                updateKnob(mouse.x, mouse.y)
+        }
+
+        function updateKnob(x, y) {
+            let dx = x - root.centerX
+            let dy = y - root.centerY
+
+            let angle = Math.atan2(dy, dx) * 180 / Math.PI
+
+            let relativeAngle =
+                (angle - root.startAngle + 360) % 360
+
+            relativeAngle = Math.max(
                 0,
-                Math.min(1, mouse.x / width)
+                Math.min(root.sweepAngle, relativeAngle)
             )
 
             root.value = root.minimumValue +
-                percentage * (root.maximumValue - root.minimumValue)
+                (relativeAngle / root.sweepAngle) *
+                (root.maximumValue - root.minimumValue)
         }
     }
 
-    // Prevent invalid values
+    // Value validation
     onValueChanged: {
         value = Math.max(
             minimumValue,
@@ -73,3 +151,4 @@ Item {
         )
     }
 }
+

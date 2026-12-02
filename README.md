@@ -7,3 +7,11 @@
 
 Under development...
 
+<h2 style='color: #D65D0E'>Build</h2>
+
+Run:
+
+```shell
+cmake -S . -B build
+cmake --build build
+```

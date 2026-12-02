@@ -3,6 +3,7 @@ import "."
 import "../components/"
 
 import QtQuick
+import QtQuick.Controls
 import QtQuick.Window
 import QtQuick.Layouts
 
@@ -10,12 +11,12 @@ Window {
     id: root
     title: "FreeDSP"
 
-    readonly property int fixedWidth: 1020
-    readonly property int fixedHeight: 720
+    readonly property int fixedWidth: 1024
+    readonly property int fixedHeight: 640
     width: fixedWidth
     height: fixedHeight
     visible: true
-    color: '#2E3440'
+    color: '#C6E4F0'
     minimumWidth: fixedWidth
     maximumWidth: fixedWidth
     minimumHeight: fixedHeight
@@ -24,20 +25,12 @@ Window {
     ColumnLayout {
         id: masterLayout
         anchors.fill: parent
+        spacing: 0
         Header {
             id: header
             width: fixedWidth
             rootRef: root
         }
-        Rectangle {
-            id: body
-            color: 'red'
-            Layout.fillHeight: true
-            Layout.fillWidth: true
-            Text {
-                text: 'Content'
-                anchors.centerIn: parent
-            }
-        }
+        Body { }
     }
 }
