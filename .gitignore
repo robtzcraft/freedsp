@@ -3,4 +3,8 @@
 scripts/*
 bin/*
 build/*
+compile_commands.json
+
+# Caches
+.cache/*
 

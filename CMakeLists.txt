@@ -14,6 +14,7 @@ project(
 
 set( CMAKE_C_STANDARD 23 )
 set( CMAKE_C_STANDARD_REQUIRED ON )
+set( CMAKE_C_EXTENSIONS ON )
 set( CMAKE_CXX_STANDARD 23 )
 set( CMAKE_CXX_STANDARD_REQUIRED ON )
 set( CMAKE_EXPORT_COMPILE_COMMANDS ON )
@@ -37,6 +38,7 @@ add_executable(
     ${CMAKE_SOURCE_DIR}/src/lib/pipewire/core.c
     ${CMAKE_SOURCE_DIR}/src/lib/pipewire/devices.c
 )
+target_compile_definitions( FreeDSP PRIVATE _GNU_SOURCE )
 target_link_libraries(
     FreeDSP PRIVATE
     Threads::Threads
